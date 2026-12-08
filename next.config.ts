@@ -16,6 +16,9 @@ const nextConfig: NextConfig = {
             },
         },
     },
+    experimental: {
+        agentUpgrade: "security",
+    },
     images: {
         qualities: [90, 75],
     },

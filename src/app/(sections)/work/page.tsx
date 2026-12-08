@@ -21,7 +21,7 @@ export default async function WorkPage() {
             <StackedHeading
                 as="h1"
                 className="mt-8"
-                lines={["things", "i’ve made"]}
+                lines={["things", "i’ve worked on"]}
             />
             <p className="mt-6 max-w-[58ch] text-lg leading-8 text-text-muted">
                 my master log of work that I’ve done over the years. I try to
