@@ -6,15 +6,292 @@ org: timbers
 role: Broadcast & web developer
 tags: [broadcast, real-time]
 featured: true
-status: ongoing
+status: shipped
 cover:
     src: /images/work/twitch-con-san-diego/minecraft-stage-wide.webp
     alt: "Minecraft stage at TwitchCon San Diego"
 logo:
     src: /images/work/twitch-con-san-diego/logo.webp
     alt: "TwitchCon logo"
-links: []
+links:
+    - label: Women in Competitive Minecraft (VOD)
+      href: https://www.youtube.com/watch?v=K36eT7zbUKo
+    - label: Lunar Client PvP Showdown (VOD)
+      href: https://www.youtube.com/watch?v=cFia2rod_Y4
+    - label: Lifesteal Quiz Show (VOD)
+      href: https://www.youtube.com/watch?v=xQFiGPrnM4Y
+    - label: The Mid-Offs LIVE AGAIN (VOD)
+      href: https://www.youtube.com/watch?v=HnDhqRVxqNo
+    - label: Frostbite Invitational (VOD)
+      href: https://www.youtube.com/watch?v=dlkiaYFoYYc
+    - label: Minecraft Dungeons II Showcase (VOD)
+      href: https://www.youtube.com/watch?v=E1eJz7IC4Tk
+    - label: The POW Show (VOD)
+      href: https://www.youtube.com/watch?v=FA_rn1PKtZY
+images:
+    - src: /images/work/twitch-con-san-diego/production-07.webp
+      alt: "A laptop and multiview monitors in the dark backstage"
+      caption: lights down
+      width: 1920
+      height: 1440
+    - src: /images/work/twitch-con-san-diego/production-09.webp
+      alt: "The production desks behind the LED wall"
+      caption: the production desks
+      width: 1920
+      height: 1440
+    - src: /images/work/twitch-con-san-diego/production-10.webp
+      alt: "The back of the LED wall with production racks"
+      caption: the back of the led wall
+      width: 1920
+      height: 1440
+    - src: /images/work/twitch-con-san-diego/crowd-01.webp
+      alt: "The crowd watching MC Championship at the Twitch Rivals arena"
+      caption: mc championship at the rivals arena
+      width: 1920
+      height: 1440
+    - src: /images/work/twitch-con-san-diego/crowd-02.webp
+      alt: "MC Championship on the screens at the Twitch Rivals arena"
+      caption: mc championship, from further back
+      width: 1920
+      height: 1440
+    - src: /images/work/twitch-con-san-diego/stage-sign.webp
+      alt: "A sign reading Minecraft Stage, presented by Timbers"
+      caption: the sign out the front
+      width: 1920
+      height: 1440
 draft: false
 ---
 
-copy coming soon
+So I got to work on the Minecraft stage at TwitchCon San Diego, which ran from the 13th to the 15th of November 2026. Timbers Studios ran the stage, and since they do their own broadcast development they wanted another developer there, so that ended up being me and one other developer. It was seven shows over three days, all going out live on the official Minecraft Twitch and YouTube channels, with a crowd sat in front of a very large LED wall.
+
+The production company Timbers hired needed graphics for the Twitch stream and for the LED wall. Our job was to build all of them beforehand and have them running in our own system, so that on the day the crew could just use it and control it without having to invent anything.
+
+<Figure
+    src="/images/work/twitch-con-san-diego/minecraft-stage-wide.webp"
+    alt="The Minecraft stage from the audience during the Frostbite Invitational"
+    caption="the minecraft stage, mid show"
+    width={1920}
+    height={1440}
+/>
+
+## The month before
+
+It was a grueling month with the two of us sharing the workload. I was still working on [Girloffs](/work/girloffs) at the start of it, so for me it was really about 3 weeks of looking at a huge list of requirements. Here are the shows we built for.
+
+| Day      | Show                                     |
+| -------- | ---------------------------------------- |
+| Friday   | Women in Competitive Minecraft           |
+| Friday   | Lunar Client PvP Panel & LIVE Showdown   |
+| Friday   | Lifesteal Quiz Show + Q&A                |
+| Saturday | The Mid-Offs: LIVE AGAIN                 |
+| Saturday | The Frostbite Invitational               |
+| Sunday   | Minecraft Dungeons II: Surprise Showcase |
+| Sunday   | The POW Show                             |
+
+Timbers has an in-house graphic designer, but the shows that weren't Timbers branded had their graphics made by other people, so everything turned up in different formats. We imported them into our system as either code or images and built around them to make the dynamic bits work, things like the lower thirds, the quizzes and the scoring. A lot of that meant syncing with other people's data. For the Lunar Client show we had to sync player data to a server Lunar had running at the event, and for the [Mid-Offs](/work/midoffs) and Frostbite we used the MCSR Ranked client to pull data out.
+
+Some of the shows had audience interaction too, so we built Q&A websites where people could put in a question, and they had to handle a lot of traffic. The other developer managed all the infrastructure stuff and I managed the questions themselves. We also made pick'ems websites, like this one for the Lunar Client show where you tap who you think wins each match in the bracket.
+
+<Figure
+    src="/images/work/twitch-con-san-diego/lunar-pickems.webp"
+    alt="The Lunar PvP Show pick'ems website showing a bracket of four teams"
+    caption="the lunar pick'ems website"
+    width={1718}
+    height={730}
+/>
+
+To be honest I don't think any one thing was that hard. It was just that the amount of work was incredible, and balancing all of it was the hard part.
+
+## Setup day
+
+We were there Thursday to Sunday. Back of house was two rows of tables directly behind the LED wall, with around 20 people working at once. It was super wide and super thin, so there wasn't much room to move around, and that's because the space behind us was the access to the rest of the convention for load in.
+
+<Figure
+    src="/images/work/twitch-con-san-diego/production-08.webp"
+    alt="The production desks behind the LED wall"
+    caption="back of house, behind the led wall"
+    width={1920}
+    height={1440}
+/>
+
+On Thursday that meant a massive wall of noise right behind us. Trucks, people dropping things and shouting, and forklifts with maybe half a metre of clearance between us and them. Thursday was hell.
+
+<Figure
+    src="/images/work/twitch-con-san-diego/stage-build.webp"
+    alt="The Minecraft stage during the build with the Mid-Offs logo on the LED wall"
+    caption="the stage on setup day"
+    width={1920}
+    height={1440}
+/>
+
+We did get to poke around behind the scenes a little bit that day as well. Behind the badge pickup there was a pile of those TwitchCon satchels, easily 1,000 of them, which was crazy to see.
+
+<div className="not-prose my-10 grid grid-cols-2 gap-4 [&>figure]:my-0">
+    <Figure
+        src="/images/work/twitch-con-san-diego/floor-01.webp"
+        alt="The show floor being set up"
+        caption="the show floor before doors"
+        width={1440}
+        height={1920}
+    />
+    <Figure
+        src="/images/work/twitch-con-san-diego/floor-02.webp"
+        alt="Booths being built on the show floor"
+        caption="booths going up"
+        width={1440}
+        height={1920}
+    />
+</div>
+
+## Sitting on comms
+
+I had never been in an environment like that before and it was very stressful. My watch brought up the heart rate alert quite a few times. Whenever something went wrong one of us had to be on the ball, and we were hooked up to comms so we could hear the directors and everyone else, and any time graphics had an issue we went straight to fixing it.
+
+<Figure
+    src="/images/work/twitch-con-san-diego/production-03.webp"
+    alt="Two laptops on a desk backstage with multiview monitors behind"
+    caption="my desk"
+    width={1920}
+    height={1440}
+/>
+
+We had the multiview so we could see everything going on, but we didn't have PGM audio. So it was either the Twitch stream on a second set of headphones or just listening out for the stage, and the stage mostly got drowned out by comms anyway. It also didn't help that there was a stupidly loud DJ booth literally on the other side of the convention hall, and a basketball area with an announcer on an equally loud microphone. The hall is all concrete and everything reflected off it, so I could hear the DJ louder than the actual Minecraft stage.
+
+Comms is not like Discord. In Discord or over DM, when something goes wrong you go and figure it out and then reply. On comms it's push to talk, and they can't look at a VC list and see that you're there, so as soon as they call on you they need a Roger or a gotcha back. Staying silent while I looked into it was the main mistake I made on day 1 and 2, and I picked it up after that. Being communicative was really appreciated, and so was shutting up when you're not needed.
+
+<Figure
+    src="/images/work/twitch-con-san-diego/production-05.webp"
+    alt="Two laptops backstage during the Women in Competitive Minecraft panel"
+    caption="the multiview on day one"
+    width={1920}
+    height={1440}
+/>
+
+There was one point where graphics needed a countdown started at a certain time. They knew our system well enough to use it at a basic level, so they just asked us to do it. We always have to be well timed, even on little things like that, because if a countdown is 2 seconds off then it pushes the entire show 2 seconds. Earlier I'd heard two people on comms counting down something that had nothing to do with us, and they went 5, 4, 3, 2, 1 in unison, which I figured was how they both knew the other was ready and paying attention. So when the guy started counting down from 10, I did the same thing with him. Nobody yelled at me, which was a pretty cool win, and I felt like part of the production team.
+
+<div className="not-prose my-10 grid grid-cols-2 gap-4">
+    <video
+        src="/images/work/twitch-con-san-diego/production-02.mp4"
+        poster="/images/work/twitch-con-san-diego/production-02.webp"
+        className="h-auto w-full border border-line"
+        autoPlay
+        loop
+        muted
+        playsInline
+    />
+    <video
+        src="/images/work/twitch-con-san-diego/badge.mp4"
+        poster="/images/work/twitch-con-san-diego/badge.webp"
+        className="h-auto w-full border border-line"
+        autoPlay
+        loop
+        muted
+        playsInline
+    />
+</div>
+
+## Things changing on the day
+
+A lot changed once the shows started. We'd been told one thing during the build month and then at the event some elements had to change quite drastically. I'd say it was half and half between stuff we could have known beforehand and stuff that was just game day issues. We did have a lot of safeguards built in so we could move things around, but we still had to change a lot.
+
+The worst one was a timer. The graphics we got were a progress bar that runs down, so it was definitely a countdown, and then on the day it turned out it needed to be a stopwatch. That's not a quick fix, because the progress bar was baked into the code and we had to completely rip it out. Another one was the order players pick and ban their seeds in. It changes depending on whether the match is a best of 1, 3 or 5, it was going to be read out live on stage, and the order in our system wasn't the one they expected. That wasn't in the config either, so it was another code change.
+
+<div className="not-prose my-10 grid grid-cols-2 gap-4 [&>figure]:my-0">
+    <Figure
+        src="/images/work/twitch-con-san-diego/production-01.webp"
+        alt="Two crew members at the monitors behind the LED wall"
+        caption="the seed screen on the backstage monitors"
+        width={1440}
+        height={1920}
+    />
+    <Figure
+        src="/images/work/twitch-con-san-diego/production-04.webp"
+        alt="Racks and laptops behind the LED wall"
+        caption="the racks behind the wall"
+        width={1440}
+        height={1920}
+    />
+</div>
+
+A code change is not easy at an event like this. We ran everything on a LAN deployment, with a Linux server on the local network sitting legit 2 metres away from us, so the LED wall in the building would still work even if the internet didn't. So a fix meant building Docker containers and pushing them to that server in the middle of a show day.
+
+Other changes were easy because of how we'd built it. During the Mid-Offs the production crew had a different camera where they could cut to the audience instead of the casters, and the casters' text on the overlay looked a bit weird sitting there, so they asked for it to go. We hid it immediately and they were like, nice. You can see it disappear in the VOD.
+
+Friday was the manic one, since we were in the show and fixing things most of the time. That was also the day of the Lifesteal Q&A, where our job was to sort through all the questions coming in and bring up the good ones. We got to 500 questions in the span of 10 minutes, which was crazy to see our system doing, and also crazy to have to sort through, because there were a lot of stupid ones to say the least. We only had a 20 minute window and I didn't know if we'd finish, so I just started insta mass banning them.
+
+<Figure
+    src="/images/work/twitch-con-san-diego/production-06.webp"
+    alt="A laptop showing the production dashboard backstage"
+    caption="the dashboard during a show"
+    width={1920}
+    height={1440}
+/>
+
+Saturday was the big day and it was very stressful, and we had a few issues like usual. Sunday was the cruisy one, and the first day we had no issues at all. There were times where we could just sit and watch and be proud of what we built, with it all working, and without having to build Docker containers and push them to that server. Seeing it on the official Minecraft Twitch channel was pretty crazy.
+
+<Figure
+    src="/images/work/twitch-con-san-diego/minecraft-stage.webp"
+    alt="Casters and a player on stage with the Frostbite overlay on the LED wall behind them"
+    caption="the frostbite invitational on saturday"
+    width={1920}
+    height={1440}
+/>
+
+## Around the con
+
+Sitting in a cramped little area on a horrible seat for 8 hours got to be quite a lot, so I stepped out a few times, and whenever we had a break we just walked around, since we were sitting down all the time.
+
+There was a green room we could go into to chill out, and in there I could see people I've been watching on Twitch and YouTube for years. I didn't really talk to them much, but it was pretty crazy just to see them. I saw Grian and I met some people from Mojang.
+
+We went to the Unlimited Potential of Minecraft panel, which had Feinberg on it. I went with Couriway and some of the [Gridlock](/work/gridlock) people, which was really cool. ish, who made the 1,000 players simulate civilisation videos, was just sitting in the audience and they shouted him out and he stood up, and I was like, oh my god, that's insane.
+
+<Figure
+    src="/images/work/twitch-con-san-diego/panel.webp"
+    alt="The Unlimited Potential of Minecraft panel at TwitchCon"
+    caption="the unlimited potential of minecraft panel"
+    width={1920}
+    height={1440}
+/>
+
+On another break we got seats for MC Championship at the Twitch Rivals arena. That stage was stupidly huge, with so many light fixtures, and it looked beautiful.
+
+<Figure
+    src="/images/work/twitch-con-san-diego/rivals.webp"
+    alt="The entrance to the Twitch Rivals arena"
+    caption="the twitch rivals arena"
+    width={1920}
+    height={1440}
+/>
+
+<video
+    src="/images/work/twitch-con-san-diego/crowd.mp4#t=0.1"
+    className="w-full border border-line"
+    controls
+    playsInline
+    preload="metadata"
+/>
+
+We didn't get around the whole convention though. I didn't even know there was a second floor, with the artist alley and everything, until we went up for that panel. I'm kind of sad we missed it, but I also didn't pay to get in, so that's fine.
+
+<div className="not-prose my-10 grid grid-cols-2 gap-4 [&>figure]:my-0">
+    <Figure
+        src="/images/work/twitch-con-san-diego/floor-03.webp"
+        alt="The show floor full of people"
+        caption="the show floor"
+        width={1440}
+        height={1920}
+    />
+    <Figure
+        src="/images/work/twitch-con-san-diego/wristband.webp"
+        alt="Thursday, exhibitor and Minecraft wristbands on a wrist"
+        caption="the wristband collection"
+        width={1440}
+        height={1920}
+    />
+</div>
+
+## Heading home
+
+I had to leave a little early on Sunday to get a train up to LA, and I should have just taken an Uber. It was bittersweet. I was really sad it was over, but also thank god it was over, because it was a lot of paying attention and I needed a break. I got a really good send off from the team.
+
+This was my first in person event and I had no idea what to expect, and a lot of it was just, whoa, I did not expect it to be like this. Having that knowledge next year is going to be really good, and so is planning more beforehand and asking more questions early. Other than that I wouldn't change much, we prepared really well, especially for the things that had to change immediately. I also learnt a LOT from this one that I can apply to other events and productions.
