@@ -1,13 +1,20 @@
 import type { Metadata } from "next"
+import BackLink from "~/components/layout/back-link"
 import JsonLd from "~/components/layout/json-ld"
 import PageTransition from "~/components/layout/page-transition"
+import SectionHeader from "~/components/layout/section-header"
 import { notFound } from "next/navigation"
 import { Suspense } from "react"
-import { embedUrlFor, platformNames } from "~/components/mixes/embed"
-import MixPlayer from "~/components/mixes/mix-player"
-import { getMix, listMixes } from "~/lib/content"
+import MixMeta from "~/components/mixes/mix-meta"
+import MixPlayerProvider from "~/components/mixes/mix-player-provider"
+import MixTransport from "~/components/mixes/mix-transport"
+import MixVideo from "~/components/mixes/mix-video"
+import NowPlaying from "~/components/mixes/now-playing"
+import Tracklist from "~/components/mixes/tracklist"
+import { getMix, listMixes, type Mix, type ReleasedMix } from "~/lib/content"
+import { formatDate, secondsOf } from "~/lib/format"
+import { waveformSrcFor } from "~/lib/mixes"
 import { breadcrumbJsonLd, pageMetadata, mixJsonLd } from "~/lib/seo"
-import { formatDate } from "~/lib/format"
 
 export async function generateStaticParams() {
     const mixes = await listMixes()
@@ -34,6 +41,7 @@ export default function MixDetailPage({ params }: PageProps<"/mixes/[slug]">) {
     return (
         <PageTransition>
             <article className="site-container mt-6">
+                <BackLink href="/mixes" label="all mixes" />
                 <Suspense fallback={<MixSkeleton />}>
                     <MixDetail params={params} />
                 </Suspense>
@@ -62,12 +70,72 @@ async function MixDetail({
                     ]),
                 ]}
             />
+            {mix.comingSoon ? (
+                <UpcomingMix mix={mix}>
+                    <Content />
+                </UpcomingMix>
+            ) : (
+                <ReleasedMixPlayer mix={mix}>
+                    <Content />
+                </ReleasedMixPlayer>
+            )}
+        </>
+    )
+}
+
+function ReleasedMixPlayer({
+    mix,
+    children,
+}: {
+    mix: ReleasedMix
+    children: React.ReactNode
+}) {
+    return (
+        <MixPlayerProvider
+            tracklist={mix.tracklist}
+            duration={secondsOf(mix.duration)}
+        >
+            <div className="mb-12 grid gap-px border border-line bg-line lg:grid-cols-[1fr_22.5rem]">
+                <header className="flex min-w-0 flex-col gap-3 bg-ink px-6 py-5">
+                    <div className="flex flex-col gap-1.5">
+                        <h1 className="text-3xl leading-tight">{mix.title}</h1>
+                        <NowPlaying />
+                    </div>
+                    <div className="mt-auto">
+                        <MixTransport waveform={waveformSrcFor(mix.slug)} />
+                    </div>
+                </header>
+                <MixVideo id={mix.youtube} title={mix.title} />
+                <section className="bg-ink">
+                    <div className="p-6 pb-4">
+                        <SectionHeader
+                            label="tracklist"
+                            meta={`${mix.tracklist.length} tracks`}
+                        />
+                    </div>
+                    <Tracklist />
+                </section>
+                <aside className="bg-ink p-6">
+                    <MixMeta mix={mix}>{children}</MixMeta>
+                </aside>
+            </div>
+        </MixPlayerProvider>
+    )
+}
+
+function UpcomingMix({
+    mix,
+    children,
+}: {
+    mix: Mix
+    children: React.ReactNode
+}) {
+    return (
+        <>
             <header className="border-y border-line py-10 sm:py-14">
                 <p className="flex flex-wrap items-center gap-x-3 label">
                     <time dateTime={mix.date}>{formatDate(mix.date)}</time>
-                    <span className="text-text-faint">
-                        {mix.comingSoon ? "coming soon" : mix.duration}
-                    </span>
+                    <span className="text-text-faint">coming soon</span>
                 </p>
                 <h1 className="mt-4 max-w-[24ch] text-3xl leading-tight sm:text-5xl">
                     {mix.title}
@@ -79,28 +147,9 @@ async function MixDetail({
                 )}
             </header>
             <div className="py-10">
-                {mix.comingSoon ? (
-                    <p className="label">not up yet</p>
-                ) : (
-                    <>
-                        <MixPlayer mix={mix} embedUrl={embedUrlFor(mix)} />
-                        <p className="mt-3 label">
-                            <a
-                                href={mix.url}
-                                target="_blank"
-                                rel="noreferrer"
-                                className="hover:text-text"
-                            >
-                                open on{" "}
-                                {platformNames[mix.platform].toLowerCase()}
-                            </a>
-                        </p>
-                    </>
-                )}
+                <p className="label">not up yet</p>
             </div>
-            <div className="prose-chezzer prose pb-12">
-                <Content />
-            </div>
+            <div className="prose-chezzer prose pb-12">{children}</div>
         </>
     )
 }

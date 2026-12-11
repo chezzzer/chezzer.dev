@@ -1,20 +1,6 @@
+import Row from "~/components/layout/meta-row"
 import { orgs, type Work } from "~/lib/content"
 import { formatMonth } from "~/lib/format"
-
-function Row({
-    label,
-    children,
-}: {
-    label: string
-    children: React.ReactNode
-}) {
-    return (
-        <div className="grid grid-cols-[6rem_1fr] gap-3 border-t border-line py-3 text-sm first:border-t-0">
-            <dt className="label">{label}</dt>
-            <dd className="text-text">{children}</dd>
-        </div>
-    )
-}
 
 export default function MetaRail({ work }: { work: Work }) {
     return (

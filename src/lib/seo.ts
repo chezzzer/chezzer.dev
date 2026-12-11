@@ -1,5 +1,7 @@
 import type { Metadata } from "next"
 import { orgs, type ReleasedMix, type Work, type Writing } from "~/lib/content"
+import { secondsOf } from "~/lib/format"
+import { youtubeUrlFor } from "~/lib/mixes"
 import { site, socials } from "~/lib/site"
 
 export function pageMetadata({
@@ -89,9 +91,10 @@ export function workJsonLd(work: Work): JsonLd {
 }
 
 function isoDuration(duration: string) {
-    const parts = duration.split(":").map(Number).reverse()
-    const [seconds = 0, minutes = 0, hours = 0] = parts
-    return `PT${hours ? `${hours}H` : ""}${minutes ? `${minutes}M` : ""}${seconds}S`
+    const total = secondsOf(duration)
+    const hours = Math.floor(total / 3600)
+    const minutes = Math.floor((total % 3600) / 60)
+    return `PT${hours ? `${hours}H` : ""}${minutes ? `${minutes}M` : ""}${total % 60}S`
 }
 
 export function mixJsonLd(mix: ReleasedMix): JsonLd {
@@ -103,7 +106,7 @@ export function mixJsonLd(mix: ReleasedMix): JsonLd {
         duration: isoDuration(mix.duration),
         genre: mix.genres,
         url: `${site.url}/mixes/${mix.slug}`,
-        sameAs: mix.url,
+        sameAs: youtubeUrlFor(mix.youtube),
         byArtist: { "@type": "Person", name: site.name, url: site.url },
     }
 }

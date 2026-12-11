@@ -5,6 +5,7 @@ import { cacheLife } from "next/cache"
 import { readdir, readFile } from "node:fs/promises"
 import path from "node:path"
 import { z } from "zod"
+import { parseTracklist, timestampPattern } from "~/lib/mixes"
 
 const contentRoot = path.join(process.cwd(), "src", "content")
 
@@ -67,9 +68,9 @@ const mixSchema = z.union([
     }),
     mixBaseSchema.extend({
         comingSoon: z.literal(false).default(false),
-        platform: z.enum(["mixcloud", "soundcloud"]),
-        url: z.url(),
-        duration: z.string(),
+        youtube: z.string().regex(/^[\w-]{11}$/),
+        duration: z.string().regex(timestampPattern),
+        tracklist: z.string().transform(parseTracklist),
     }),
 ])
 

@@ -1,14 +1,9 @@
 import Image from "next/image"
 import Link from "next/link"
-import { platformNames } from "~/components/mixes/embed"
 import type { Mix } from "~/lib/content"
 import { formatMonth } from "~/lib/format"
 
 export default function MixCard({ mix }: { mix: Mix }) {
-    const tags = mix.comingSoon
-        ? mix.genres
-        : [...mix.genres, platformNames[mix.platform].toLowerCase()]
-
     return (
         <Link
             href={`/mixes/${mix.slug}`}
@@ -39,7 +34,7 @@ export default function MixCard({ mix }: { mix: Mix }) {
                     {mix.title}
                 </p>
                 <p className="mt-auto pt-3 label text-text-faint">
-                    {tags.join("  /  ")}
+                    {mix.genres.join("  /  ")}
                 </p>
             </div>
         </Link>

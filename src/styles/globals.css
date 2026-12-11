@@ -124,6 +124,17 @@
     box-shadow: var(--shadow-deboss);
 }
 
+@utility waveform-bars {
+    mask-image:
+        var(--waveform),
+        repeating-linear-gradient(90deg, black 0 2px, transparent 2px 3px);
+    mask-size:
+        100% 100%,
+        auto;
+    mask-repeat: no-repeat, repeat;
+    mask-composite: intersect;
+}
+
 @layer utilities {
     .prose.prose-chezzer {
         --tw-prose-body: var(--color-text-muted);
