@@ -92,6 +92,7 @@ function ReleasedMixPlayer({
 }) {
     return (
         <MixPlayerProvider
+            slug={mix.slug}
             tracklist={mix.tracklist}
             duration={secondsOf(mix.duration)}
         >

@@ -14,19 +14,23 @@ import {
     type MixPlayer,
     type TimeListener,
 } from "~/components/mixes/mix-player-context"
+import { savedProgress, storeProgress } from "~/lib/mix-progress"
 import { trackIndexAt, type Track } from "~/lib/mixes"
 
 const volumeKey = "mix-volume"
 const blockedAfter = 2000
 const seekSettle = 2000
 const seekTolerance = 2
+const saveEvery = 5000
 const haveMetadata = 1
 
 export default function MixPlayerProvider({
+    slug,
     tracklist,
     duration: listedDuration,
     children,
 }: {
+    slug: string
     tracklist: Track[]
     duration: number
     children: ReactNode
@@ -50,22 +54,6 @@ export default function MixPlayerProvider({
     const [volume, setVolumeLevel] = useState(1)
     const [muted, setMuted] = useState(false)
 
-    const attach = useCallback((node: YoutubeVideoElement | null) => {
-        const previous = element.current
-        if (previous && !node) {
-            if (previous.readyState >= haveMetadata) {
-                resumeAt.current ??= previous.currentTime || null
-            }
-            pendingSeek.current = null
-            previewTime.current = null
-            setPlaying(false)
-            setLoading(false)
-            setBlocked(false)
-        }
-        element.current = node
-        setAttached(node !== null)
-    }, [])
-
     const now = useCallback(() => {
         if (previewTime.current !== null) return previewTime.current
         if (resumeAt.current !== null) return resumeAt.current
@@ -79,6 +67,30 @@ export default function MixPlayerProvider({
         pendingSeek.current = null
         return actual
     }, [])
+
+    const save = useCallback(() => {
+        const player = element.current
+        if (!player || player.readyState < haveMetadata) return
+        const seconds = now()
+        if (seconds >= 1) storeProgress(slug, seconds, listedDuration)
+    }, [listedDuration, now, slug])
+
+    const attach = useCallback(
+        (node: YoutubeVideoElement | null) => {
+            if (element.current && !node) {
+                save()
+                pendingSeek.current = null
+                previewTime.current = null
+                setPlaying(false)
+                setLoading(false)
+                setBlocked(false)
+            }
+            resumeAt.current = savedProgress(slug)
+            element.current = node
+            setAttached(node !== null)
+        },
+        [save, slug]
+    )
 
     const publish = useCallback(() => {
         const seconds = now()
@@ -133,10 +145,11 @@ export default function MixPlayerProvider({
                 until: performance.now() + seekSettle,
             }
             player.currentTime = target
+            storeProgress(slug, target, listedDuration)
             if (options?.play && player.paused) requestPlay()
             publish()
         },
-        [duration, publish, requestPlay]
+        [duration, listedDuration, publish, requestPlay, slug]
     )
 
     const toggle = useCallback(() => {
@@ -203,6 +216,7 @@ export default function MixPlayerProvider({
         const stopped = () => {
             setLoading(false)
             setPlaying(false)
+            save()
             publish()
         }
         const handlers: [string, () => void][] = [
@@ -220,13 +234,22 @@ export default function MixPlayerProvider({
         handlers.forEach(([name, handler]) =>
             player.addEventListener(name, handler)
         )
+        window.addEventListener("pagehide", save)
+        publish()
         return () => {
             handlers.forEach(([name, handler]) =>
                 player.removeEventListener(name, handler)
             )
+            window.removeEventListener("pagehide", save)
             clearBlockedTimer()
         }
-    }, [attached, clearBlockedTimer, publish, seek])
+    }, [attached, clearBlockedTimer, publish, save, seek])
+
+    useEffect(() => {
+        if (element.current) return
+        resumeAt.current = savedProgress(slug)
+        publish()
+    }, [publish, slug])
 
     useEffect(() => {
         if (!playing) return
@@ -234,8 +257,12 @@ export default function MixPlayerProvider({
             publish()
             frame = requestAnimationFrame(tick)
         })
-        return () => cancelAnimationFrame(frame)
-    }, [playing, publish])
+        const timer = setInterval(save, saveEvery)
+        return () => {
+            cancelAnimationFrame(frame)
+            clearInterval(timer)
+        }
+    }, [playing, publish, save])
 
     const player = useMemo<MixPlayer>(
         () => ({
