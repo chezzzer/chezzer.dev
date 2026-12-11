@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 import JsonLd from "~/components/layout/json-ld"
+import PageTransition from "~/components/layout/page-transition"
 import { notFound } from "next/navigation"
 import { Suspense } from "react"
 import { embedUrlFor, platformNames } from "~/components/mixes/embed"
@@ -31,11 +32,13 @@ export async function generateMetadata({
 
 export default function MixDetailPage({ params }: PageProps<"/mixes/[slug]">) {
     return (
-        <article className="site-container mt-6">
-            <Suspense fallback={<MixSkeleton />}>
-                <MixDetail params={params} />
-            </Suspense>
-        </article>
+        <PageTransition>
+            <article className="site-container mt-6">
+                <Suspense fallback={<MixSkeleton />}>
+                    <MixDetail params={params} />
+                </Suspense>
+            </article>
+        </PageTransition>
     )
 }
 

@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react"
 import HeroWord from "~/components/hero/hero-word"
 import { createScene } from "~/components/hero/scene"
 import { cn } from "~/lib/utils"
+import { afterViewTransition } from "~/lib/view-transition"
 
 const fade = "radial-gradient(ellipse at center, black 30%, transparent 75%)"
 
@@ -16,7 +17,11 @@ export default function Hero() {
         const canvas = canvasRef.current
         const fallback = wordRef.current
         if (!canvas || !fallback) return
-        return createScene({ canvas, fallback, onReady: () => setReady(true) })
+        return createScene({
+            canvas,
+            fallback,
+            onReady: () => afterViewTransition(() => setReady(true)),
+        })
     }, [])
 
     return (

@@ -27,7 +27,7 @@ export default function MobileTabs() {
     return (
         <nav
             aria-label="Primary"
-            className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-ink pb-[env(safe-area-inset-bottom)] md:hidden"
+            className="page-tabs fixed inset-x-0 bottom-0 z-40 border-t border-line bg-ink pb-[env(safe-area-inset-bottom)] md:hidden"
         >
             <ul className="grid grid-cols-5">
                 {navItems.map((item) => {

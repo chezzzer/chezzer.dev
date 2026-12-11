@@ -1,6 +1,7 @@
 import { Suspense } from "react"
 import GuestbookForm from "~/components/guestbook/guestbook-form"
 import GuestbookWall from "~/components/guestbook/guestbook-wall"
+import PageTransition from "~/components/layout/page-transition"
 import Section from "~/components/layout/section"
 import SectionHeader from "~/components/layout/section-header"
 import StackedHeading from "~/components/layout/stacked-heading"
@@ -16,29 +17,31 @@ export const metadata = pageMetadata({
 
 export default function GuestbookPage() {
     return (
-        <Section className="mt-6">
-            <SectionHeader label="guestbook" />
-            <StackedHeading
-                as="h1"
-                className="mt-8"
-                lines={["leave", "a note"]}
-            />
-            <p className="mt-6 max-w-[58ch] text-lg leading-8 text-text-muted">
-                who are you? what are you doing here? if you don’t know, thats
-                okay, but at least write something..
-            </p>
-            <div className="mt-10 max-w-xl">
-                <GuestbookForm />
-            </div>
-            <div className="mt-10 max-w-xl text-text-muted/50">
-                yes there is captcha and censoring on this.
-            </div>
-            <div className="mt-16">
-                <Suspense fallback={<WallSkeleton />}>
-                    <Wall />
-                </Suspense>
-            </div>
-        </Section>
+        <PageTransition>
+            <Section className="mt-6">
+                <SectionHeader label="guestbook" />
+                <StackedHeading
+                    as="h1"
+                    className="mt-8"
+                    lines={["leave", "a note"]}
+                />
+                <p className="mt-6 max-w-[58ch] text-lg leading-8 text-text-muted">
+                    who are you? what are you doing here? if you don’t know,
+                    thats okay, but at least write something..
+                </p>
+                <div className="mt-10 max-w-xl">
+                    <GuestbookForm />
+                </div>
+                <div className="mt-10 max-w-xl text-text-muted/50">
+                    yes there is captcha and censoring on this.
+                </div>
+                <div className="mt-16">
+                    <Suspense fallback={<WallSkeleton />}>
+                        <Wall />
+                    </Suspense>
+                </div>
+            </Section>
+        </PageTransition>
     )
 }
 

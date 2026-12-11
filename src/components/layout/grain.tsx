@@ -7,7 +7,7 @@ export default function Grain() {
     return (
         <div
             aria-hidden
-            className="pointer-events-none fixed inset-0 z-50 opacity-[0.06] motion-reduce:hidden"
+            className="page-grain pointer-events-none fixed inset-0 z-50 opacity-[0.06] motion-reduce:hidden"
             style={{ backgroundImage: noise }}
         />
     )

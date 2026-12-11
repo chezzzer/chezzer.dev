@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 import JsonLd from "~/components/layout/json-ld"
+import PageTransition from "~/components/layout/page-transition"
 import { notFound } from "next/navigation"
 import { Suspense } from "react"
 import ArticleNav from "~/components/writing/article-nav"
@@ -32,11 +33,13 @@ export default function WritingDetailPage({
     params,
 }: PageProps<"/writing/[slug]">) {
     return (
-        <article className="site-container mt-6">
-            <Suspense fallback={<ArticleSkeleton />}>
-                <Article params={params} />
-            </Suspense>
-        </article>
+        <PageTransition>
+            <article className="site-container mt-6">
+                <Suspense fallback={<ArticleSkeleton />}>
+                    <Article params={params} />
+                </Suspense>
+            </article>
+        </PageTransition>
     )
 }
 

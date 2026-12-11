@@ -242,3 +242,137 @@
         color: var(--color-text-muted);
     }
 }
+
+@property --wipe {
+    syntax: "<length>";
+    inherits: false;
+    initial-value: 0px;
+}
+
+:root {
+    --wipe-time: 800ms;
+    --wipe-swap: calc(var(--wipe-time) / 2);
+}
+
+html:not(:active-view-transition-type(zoom)) {
+    .page-nav {
+        view-transition-name: page-nav;
+    }
+
+    .page-tabs {
+        view-transition-name: page-tabs;
+    }
+
+    .page-grain {
+        view-transition-name: page-grain;
+    }
+}
+
+::view-transition {
+    pointer-events: none;
+}
+
+::view-transition-group(page-nav),
+::view-transition-group(page-tabs) {
+    z-index: 2;
+}
+
+::view-transition-group(page-grain) {
+    z-index: 3;
+}
+
+::view-transition-old(page-grain) {
+    display: none;
+}
+
+::view-transition-new(page-grain) {
+    animation: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    html:not(:active-view-transition-type(zoom)) {
+        .page-footer {
+            view-transition-name: page-footer;
+        }
+
+        .page-curtain {
+            view-transition-name: page-curtain;
+        }
+    }
+
+    ::view-transition-old(.page),
+    ::view-transition-old(page-footer) {
+        animation: page-leave var(--wipe-swap) step-end both;
+    }
+
+    ::view-transition-new(.page),
+    ::view-transition-new(page-footer) {
+        animation: page-arrive var(--wipe-swap) step-end both;
+    }
+
+    ::view-transition-group(page-footer) {
+        animation-duration: var(--wipe-swap);
+        animation-timing-function: step-end;
+    }
+
+    ::view-transition-image-pair(page-curtain) {
+        display: none;
+    }
+
+    ::view-transition-group(page-curtain) {
+        --edge: round(down, var(--wipe), var(--halftone-cell));
+        --closed: calc(var(--edge) + var(--halftone-ramp));
+        --opening: calc(
+            var(--edge) + var(--halftone-band) - var(--halftone-ramp)
+        );
+        --glow: calc(var(--halftone-cell) * 12);
+        z-index: 1;
+        background:
+            radial-gradient(transparent 1px, var(--color-ink) 1px) 0 0 /
+                var(--halftone-cell) var(--halftone-cell),
+            linear-gradient(
+                var(--color-ember) var(--closed),
+                var(--color-text-faint) calc(var(--closed) + var(--glow)),
+                var(--color-text-faint) calc(var(--opening) - var(--glow)),
+                var(--color-ember) var(--opening)
+            );
+        mask-image: var(--halftone);
+        mask-size: var(--halftone-cell) var(--halftone-band);
+        mask-position: 0 var(--edge);
+        mask-repeat: repeat-x;
+        animation: page-wipe var(--wipe-time) both;
+    }
+}
+
+@keyframes page-leave {
+    to {
+        opacity: 0;
+    }
+}
+
+@keyframes page-arrive {
+    from {
+        opacity: 0;
+    }
+}
+
+@keyframes page-wipe {
+    0% {
+        --wipe: calc(0px - var(--halftone-band));
+        animation-timing-function: cubic-bezier(0.4, 0, 0.9, 0.7);
+    }
+
+    49.99% {
+        --wipe: calc(100vh + var(--halftone-ramp) - var(--halftone-band));
+        animation-timing-function: step-end;
+    }
+
+    50% {
+        --wipe: calc(0px - var(--halftone-ramp));
+        animation-timing-function: cubic-bezier(0.1, 0.3, 0.6, 1);
+    }
+
+    100% {
+        --wipe: 100vh;
+    }
+}

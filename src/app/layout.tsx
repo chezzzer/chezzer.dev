@@ -7,6 +7,7 @@ import MobileTabs from "~/components/layout/mobile-tabs"
 import Nav from "~/components/layout/nav"
 import LanyardProvider from "~/components/status/lanyard-provider"
 import { TRPCReactProvider } from "~/trpc/react"
+import { halftoneStyle } from "~/lib/halftone"
 import { site } from "~/lib/site"
 import "~/styles/globals.css"
 
@@ -82,6 +83,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     return (
         <html
             lang="en"
+            data-scroll-behavior="smooth"
+            style={halftoneStyle}
             className={`${geistSans.variable} ${geistMono.variable} ${digitalDisco.variable} ${pixelta.variable} ${caveat.variable} h-full`}
         >
             <body className="flex min-h-full flex-col">
@@ -100,6 +103,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                         </main>
                         <Footer />
                         <MobileTabs />
+                        <div
+                            aria-hidden
+                            className="page-curtain pointer-events-none fixed inset-0"
+                        />
                     </LanyardProvider>
                 </TRPCReactProvider>
             </body>

@@ -12,12 +12,20 @@ function prefersReducedMotion() {
     return window.matchMedia("(prefers-reduced-motion: reduce)").matches
 }
 
+function canMorph() {
+    return (
+        "startViewTransition" in document &&
+        CSS.supports("selector(:active-view-transition-type(zoom))") &&
+        !prefersReducedMotion()
+    )
+}
+
 async function morph(update: () => void) {
-    if (prefersReducedMotion() || !("startViewTransition" in document)) {
+    if (!canMorph()) {
         update()
         return
     }
-    await document.startViewTransition(update).finished
+    await document.startViewTransition({ update, types: ["zoom"] }).finished
 }
 
 export default function ZoomImage({

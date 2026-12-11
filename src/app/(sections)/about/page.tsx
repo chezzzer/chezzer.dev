@@ -3,6 +3,7 @@ import Link from "next/link"
 import Timeline from "~/components/about/timeline"
 import DotBand from "~/components/layout/dot-band"
 import JsonLd from "~/components/layout/json-ld"
+import PageTransition from "~/components/layout/page-transition"
 import { PanelGrid } from "~/components/layout/panel-grid"
 import Section from "~/components/layout/section"
 import SectionHeader from "~/components/layout/section-header"
@@ -24,7 +25,7 @@ export default async function AboutPage() {
     const stats = await siteStats()
 
     return (
-        <>
+        <PageTransition>
             <JsonLd data={personJsonLd()} />
             <Section className="mt-6">
                 <SectionHeader label="about" meta="hamilton, nz" />
@@ -118,6 +119,6 @@ export default async function AboutPage() {
                     </Link>
                 </PanelGrid>
             </Section>
-        </>
+        </PageTransition>
     )
 }

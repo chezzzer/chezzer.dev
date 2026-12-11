@@ -6,7 +6,7 @@ import { site } from "~/lib/site"
 
 export default function Nav() {
     return (
-        <header className="sticky top-0 z-40 pt-4">
+        <header className="page-nav sticky top-0 z-40 pt-4">
             <div className="site-container">
                 <div className="flex h-12 items-center justify-between rounded-full bg-surface-1 pr-4 pl-5 embossed">
                     <Link

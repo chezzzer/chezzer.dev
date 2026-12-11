@@ -12,7 +12,7 @@ async function CopyrightYear() {
 
 export default function Footer() {
     return (
-        <footer className="site-container pt-16 pb-24 md:pb-12">
+        <footer className="page-footer site-container pt-16 pb-24 md:pb-12">
             <PanelGrid columns={3}>
                 <Panel>
                     <p className="font-mono text-base text-text">{site.name}</p>
