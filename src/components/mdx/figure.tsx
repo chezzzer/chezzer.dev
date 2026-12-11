@@ -1,4 +1,4 @@
-import Image from "next/image"
+import ZoomImage from "~/components/mdx/zoom-image"
 
 export default function Figure({
     src,
@@ -16,14 +16,7 @@ export default function Figure({
     return (
         <figure className="not-prose my-10">
             <div className="border border-line bg-surface-1 p-1">
-                <Image
-                    src={src}
-                    alt={alt}
-                    width={width}
-                    height={height}
-                    sizes="(min-width: 1024px) 720px, 100vw"
-                    className="h-auto w-full"
-                />
+                <ZoomImage src={src} alt={alt} width={width} height={height} />
             </div>
             {caption && (
                 <figcaption className="mt-3 label">{caption}</figcaption>
