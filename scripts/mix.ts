@@ -53,6 +53,7 @@ function mdxFor({
         youtube ? `youtube: ${youtube}` : "draft: true",
         `duration: "${duration}"`,
         "genres: []",
+        "artists: []",
         "tracklist: |",
         ...tracks.map((track) => `    ${track}`),
         "---",

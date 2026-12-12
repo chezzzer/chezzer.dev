@@ -3,10 +3,9 @@ import Link from "next/link"
 import ArtistTicker from "~/components/mixes/artist-ticker"
 import type { Mix } from "~/lib/content"
 import { formatMonth } from "~/lib/format"
-import { artistSample, artistsIn } from "~/lib/mixes"
+import { artistsIn } from "~/lib/mixes"
 
 export default function MixCard({ mix }: { mix: Mix }) {
-    const artists = mix.comingSoon ? [] : artistsIn(mix.tracklist)
     const energy = mix.comingSoon ? undefined : mix.energy
 
     return (
@@ -47,10 +46,10 @@ export default function MixCard({ mix }: { mix: Mix }) {
                 <p className="mt-2 font-mono text-lg text-text group-hover:text-ember">
                     {mix.title}
                 </p>
-                {artists.length > 0 && (
+                {!mix.comingSoon && mix.artists.length > 0 && (
                     <ArtistTicker
-                        sample={artistSample(artists, mix.slug)}
-                        artists={artists}
+                        top={mix.artists}
+                        artists={artistsIn(mix.tracklist)}
                     />
                 )}
                 <p className="mt-auto pt-3 label text-text-faint">

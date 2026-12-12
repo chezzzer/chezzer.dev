@@ -1,10 +1,10 @@
 const secondsPerCharacter = 0.139
 
 export default function ArtistTicker({
-    sample,
+    top,
     artists,
 }: {
-    sample: string[]
+    top: string[]
     artists: string[]
 }) {
     const loop = `${artists.join(", ")},`
@@ -12,9 +12,7 @@ export default function ArtistTicker({
 
     return (
         <div className="relative mt-1 overflow-hidden text-sm leading-5 text-text-muted">
-            <p className="truncate group-hover:opacity-0">
-                {sample.join(", ")}
-            </p>
+            <p className="truncate group-hover:opacity-0">{top.join(", ")}</p>
             <div
                 aria-hidden
                 className="absolute inset-0 opacity-0 group-hover:opacity-100"

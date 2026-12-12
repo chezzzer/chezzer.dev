@@ -77,6 +77,7 @@ const mixSchema = z.union([
             duration: z.string().regex(timestampPattern),
             tracklist: z.string().transform(parseTracklist),
             energy: z.enum(["low", "medium", "high"]).optional(),
+            artists: z.array(z.string()).default([]),
         })
         .refine((mix) => mix.draft || mix.youtube, {
             message: "add the youtube id, or mark the mix draft: true",

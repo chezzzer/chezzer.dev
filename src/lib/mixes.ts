@@ -46,19 +46,6 @@ export function trackName(track: Track) {
         : track.title
 }
 
-function seededRandom(seed: string) {
-    let state = [...seed].reduce(
-        (hash, char) => Math.imul(hash ^ char.charCodeAt(0), 16777619),
-        2166136261
-    )
-    return () => {
-        state = (state + 0x6d2b79f5) | 0
-        let mixed = Math.imul(state ^ (state >>> 15), 1 | state)
-        mixed = (mixed + Math.imul(mixed ^ (mixed >>> 7), 61 | mixed)) ^ mixed
-        return ((mixed ^ (mixed >>> 14)) >>> 0) / 4294967296
-    }
-}
-
 export function artistsIn(tracklist: Track[]) {
     const artists = new Map<string, string>()
     for (const track of tracklist) {
@@ -71,15 +58,6 @@ export function artistsIn(tracklist: Track[]) {
         }
     }
     return [...artists.values()]
-}
-
-export function artistSample(artists: string[], seed: string, count = 5) {
-    const random = seededRandom(seed)
-    return artists
-        .map((name) => ({ name, order: random() }))
-        .sort((a, b) => a.order - b.order)
-        .slice(0, count)
-        .map(({ name }) => name)
 }
 
 export function youtubeUrlFor(id: string) {
