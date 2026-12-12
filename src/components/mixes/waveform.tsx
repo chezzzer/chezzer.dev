@@ -104,7 +104,7 @@ export default function Waveform({ src }: { src: string }) {
             <div aria-hidden className="relative mt-1 h-1.5">
                 {tracklist.map((track, index) => (
                     <span
-                        key={track.at}
+                        key={`${track.at} ${track.artist} ${track.title}`}
                         className={cn(
                             "absolute top-0 h-full w-px",
                             index === trackIndex ? "bg-text" : "bg-line-strong"

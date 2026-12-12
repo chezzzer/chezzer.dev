@@ -13,7 +13,7 @@ export default function Tracklist() {
                 const current = index === trackIndex
                 return (
                     <li
-                        key={track.at}
+                        key={`${track.at} ${track.artist} ${track.title}`}
                         className="border-t border-line first:border-t-0"
                     >
                         <button
