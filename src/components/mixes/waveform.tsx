@@ -13,7 +13,13 @@ import { cn } from "~/lib/utils"
 
 const keyStep = 10
 
-export default function Waveform({ src }: { src: string }) {
+export default function Waveform({
+    src,
+    compact,
+}: {
+    src: string
+    compact?: boolean
+}) {
     const { tracklist, trackIndex, duration, seek, preview, now, onTime } =
         useMixPlayer()
     const bar = useRef<HTMLDivElement>(null)
@@ -94,25 +100,32 @@ export default function Waveform({ src }: { src: string }) {
                 onPointerLeave={cancel}
                 onPointerCancel={cancel}
                 onKeyDown={nudge}
-                className="relative h-14 cursor-pointer touch-pan-y"
+                className={cn(
+                    "relative cursor-pointer touch-pan-y",
+                    compact ? "h-6 md:h-9" : "h-14"
+                )}
                 style={{ "--waveform": `url("${src}")` } as CSSProperties}
             >
                 <div className="absolute inset-0 bg-text-faint waveform-bars" />
                 <div className="absolute inset-0 bg-text-muted waveform-bars [clip-path:inset(0_calc(100%-var(--hover,0)*100%)_0_0)]" />
                 <div className="absolute inset-0 bg-ember waveform-bars [clip-path:inset(0_calc(100%-var(--progress,0)*100%)_0_0)]" />
             </div>
-            <div aria-hidden className="relative mt-1 h-1.5">
-                {tracklist.map((track, index) => (
-                    <span
-                        key={`${track.at} ${track.artist} ${track.title}`}
-                        className={cn(
-                            "absolute top-0 h-full w-px",
-                            index === trackIndex ? "bg-text" : "bg-line-strong"
-                        )}
-                        style={{ left: `${(track.at / duration) * 100}%` }}
-                    />
-                ))}
-            </div>
+            {!compact && (
+                <div aria-hidden className="relative mt-1 h-1.5">
+                    {tracklist.map((track, index) => (
+                        <span
+                            key={`${track.at} ${track.artist} ${track.title}`}
+                            className={cn(
+                                "absolute top-0 h-full w-px",
+                                index === trackIndex
+                                    ? "bg-text"
+                                    : "bg-line-strong"
+                            )}
+                            style={{ left: `${(track.at / duration) * 100}%` }}
+                        />
+                    ))}
+                </div>
+            )}
         </div>
     )
 }
