@@ -106,7 +106,7 @@ export function mixJsonLd(mix: ReleasedMix): JsonLd {
         duration: isoDuration(mix.duration),
         genre: mix.genres,
         url: `${site.url}/mixes/${mix.slug}`,
-        sameAs: youtubeUrlFor(mix.youtube),
+        sameAs: mix.youtube && youtubeUrlFor(mix.youtube),
         byArtist: { "@type": "Person", name: site.name, url: site.url },
     }
 }

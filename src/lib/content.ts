@@ -60,18 +60,28 @@ const mixBaseSchema = z.object({
     date: z.iso.date(),
     genres: z.array(z.string()).default([]),
     cover: imageSchema.optional(),
+    draft: z.boolean().default(false),
 })
 
 const mixSchema = z.union([
     mixBaseSchema.extend({
         comingSoon: z.literal(true),
     }),
-    mixBaseSchema.extend({
-        comingSoon: z.literal(false).default(false),
-        youtube: z.string().regex(/^[\w-]{11}$/),
-        duration: z.string().regex(timestampPattern),
-        tracklist: z.string().transform(parseTracklist),
-    }),
+    mixBaseSchema
+        .extend({
+            comingSoon: z.literal(false).default(false),
+            youtube: z
+                .string()
+                .regex(/^[\w-]{11}$/)
+                .optional(),
+            duration: z.string().regex(timestampPattern),
+            tracklist: z.string().transform(parseTracklist),
+            energy: z.enum(["low", "medium", "high"]).optional(),
+        })
+        .refine((mix) => mix.draft || mix.youtube, {
+            message: "add the youtube id, or mark the mix draft: true",
+            path: ["youtube"],
+        }),
 ])
 
 export type WorkImage = z.infer<typeof imageSchema>
@@ -173,7 +183,9 @@ export async function listMixes(): Promise<Mix[]> {
             ...mixSchema.parse(await frontmatterOf("mixes", slug)),
         }))
     )
-    return items.sort(byDateDesc)
+    return items
+        .filter((item) => !item.draft || process.env.NODE_ENV !== "production")
+        .sort(byDateDesc)
 }
 
 export async function getMix(slug: string) {

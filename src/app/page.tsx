@@ -41,7 +41,7 @@ export default async function HomePage() {
     ])
     const featured = work.filter((item) => item.featured).slice(0, 3)
     const latestWriting = writing.filter((item) => !item.draft).slice(0, 3)
-    const latestMix = mixes[0]
+    const latestMix = mixes.find((mix) => !mix.draft)
 
     return (
         <PageTransition>

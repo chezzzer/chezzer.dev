@@ -21,18 +21,21 @@ export default function MixMeta({
                 {mix.genres.length > 0 && (
                     <MetaRow label="genre">{mix.genres.join(", ")}</MetaRow>
                 )}
+                {mix.energy && <MetaRow label="energy">{mix.energy}</MetaRow>}
                 <MetaRow label="length">{mix.duration}</MetaRow>
                 <MetaRow label="tracks">{mix.tracklist.length}</MetaRow>
-                <MetaRow label="links">
-                    <a
-                        href={youtubeUrlFor(mix.youtube)}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="text-ember underline decoration-ember/50 underline-offset-4 hover:decoration-ember"
-                    >
-                        YouTube
-                    </a>
-                </MetaRow>
+                {mix.youtube && (
+                    <MetaRow label="links">
+                        <a
+                            href={youtubeUrlFor(mix.youtube)}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="text-ember underline decoration-ember/50 underline-offset-4 hover:decoration-ember"
+                        >
+                            YouTube
+                        </a>
+                    </MetaRow>
+                )}
             </dl>
         </div>
     )

@@ -8,7 +8,13 @@ const YoutubeFrame = dynamic(() => import("~/components/mixes/youtube-frame"), {
     ssr: false,
 })
 
-export default function MixVideo({ id, title }: { id: string; title: string }) {
+export default function MixVideo({
+    id,
+    title,
+}: {
+    id?: string
+    title: string
+}) {
     const { blocked } = useMixPlayer()
 
     return (
@@ -18,7 +24,13 @@ export default function MixVideo({ id, title }: { id: string; title: string }) {
                 blocked && "outline-2 outline-ember"
             )}
         >
-            <YoutubeFrame id={id} title={title} />
+            {id ? (
+                <YoutubeFrame id={id} title={title} />
+            ) : (
+                <p className="grid h-full place-items-center label text-text-faint">
+                    not on youtube yet
+                </p>
+            )}
         </div>
     )
 }
