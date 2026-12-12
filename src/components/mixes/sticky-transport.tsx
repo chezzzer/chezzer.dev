@@ -48,7 +48,7 @@ export default function StickyTransport({
                     <PlayButton compact />
                     <div className="grid min-w-0 flex-1 grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-0.5 md:grid-cols-[16rem_minmax(0,1fr)_auto] md:gap-x-6">
                         <NowPlaying />
-                        <p className="label tabular-nums md:order-last">
+                        <p className="w-11 text-right label whitespace-nowrap tabular-nums md:order-last md:w-26">
                             <ElapsedTime />
                             <span className="hidden text-text-faint md:inline">
                                 {" "}
