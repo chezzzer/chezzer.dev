@@ -117,7 +117,9 @@ function ReleasedMixPlayer({
                     <Tracklist />
                 </section>
                 <aside className="bg-ink p-6">
-                    <MixMeta mix={mix}>{children}</MixMeta>
+                    <div className="lg:sticky lg:top-42">
+                        <MixMeta mix={mix}>{children}</MixMeta>
+                    </div>
                 </aside>
             </div>
         </MixPlayerProvider>
