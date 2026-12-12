@@ -3,11 +3,18 @@ import { mkdir, writeFile } from "node:fs/promises"
 import path from "node:path"
 import { formatTimestamp } from "~/lib/format"
 import { waveformSrcFor } from "~/lib/mixes"
+import {
+    cutRecording,
+    parseCut,
+    preciseTime,
+    removedSeconds,
+    throughCuts,
+} from "./mix/cut"
 import { tracklistFor } from "./mix/tracklist"
 import { loudnessOf, waveformSvg } from "./mix/waveform"
 
 const usage =
-    'usage: bun run mix "<Record YYYY-MM-DD at HHhMMmSSs.wav>" <youtube url or id>'
+    'usage: bun run mix "<Record YYYY-MM-DD at HHhMMmSSs.wav>" [youtube url or id] [--cut h:mm:ss.s-h:mm:ss.s ...]'
 const recordingName = /(\d{4})-(\d{2})-(\d{2}) at (\d{2})h(\d{2})m(\d{2})s/
 const youtubeId = /(?:v=|youtu\.be\/|embed\/|^)([\w-]{11})(?:[?&#]|$)/
 
@@ -35,7 +42,7 @@ function mdxFor({
     tracks,
 }: {
     day: string
-    youtube: string
+    youtube?: string | null
     duration: string
     tracks: string[]
 }) {
@@ -43,7 +50,7 @@ function mdxFor({
         "---",
         `title: ${day.replaceAll("-", " ")}`,
         `date: ${day}`,
-        `youtube: ${youtube}`,
+        youtube ? `youtube: ${youtube}` : "draft: true",
         `duration: "${duration}"`,
         "genres: []",
         "tracklist: |",
@@ -53,14 +60,30 @@ function mdxFor({
     ].join("\n")
 }
 
-const [file, video] = process.argv.slice(2)
-if (!file || !video) fail(usage)
+const args = process.argv.slice(2)
+const isCut = (index: number) =>
+    args[index] === "--cut" || args[index - 1] === "--cut"
+const cuts = args.flatMap((arg, index) =>
+    args[index - 1] === "--cut" ? [parseCut(arg)] : []
+)
+const [file, video] = args.filter((_, index) => !isCut(index))
+if (!file) fail(usage)
 
-const youtube = youtubeId.exec(video)?.[1]
-if (!youtube) fail(`can't read a YouTube id from "${video}"`)
+const youtube = video ? youtubeId.exec(video)?.[1] : null
+if (video && !youtube) fail(`can't read a YouTube id from "${video}"`)
 
 const { start, day } = startOf(file)
-const { windows, seconds } = await loudnessOf(file)
+const recording = cuts.length ? await cutRecording(file, cuts) : null
+if (recording) {
+    console.log(`wrote ${recording.file}`)
+    for (const cut of recording.cuts) {
+        console.log(
+            `cut ${preciseTime(cut.from)} to ${preciseTime(cut.to)} (match ${cut.score.toFixed(2)})`
+        )
+    }
+}
+const kept = recording?.cuts ?? []
+const { windows, seconds } = await loudnessOf(recording?.file ?? file)
 const duration = formatTimestamp(seconds)
 
 const waveformFile = path.join("public", waveformSrcFor(day))
@@ -68,7 +91,8 @@ await mkdir(path.dirname(waveformFile), { recursive: true })
 await writeFile(waveformFile, waveformSvg(windows))
 console.log(`wrote ${waveformFile}`)
 
-const tracks = (await tracklistFor(start, seconds)).map(
+const plays = await tracklistFor(start, seconds + removedSeconds(kept))
+const tracks = throughCuts(plays, kept).map(
     (track) => `${formatTimestamp(track.at)} ${track.name}`
 )
 const mdxFile = path.join("src", "content", "mixes", `${day}.mdx`)
@@ -79,5 +103,7 @@ if (existsSync(mdxFile)) {
     console.log(tracks.join("\n"))
 } else {
     await writeFile(mdxFile, mdxFor({ day, youtube, duration, tracks }))
-    console.log(`wrote ${mdxFile} (${tracks.length} tracks, ${duration})`)
+    console.log(
+        `wrote ${mdxFile} (${tracks.length} tracks, ${duration}${youtube ? "" : ", draft"})`
+    )
 }
