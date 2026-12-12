@@ -96,7 +96,7 @@ function ReleasedMixPlayer({
             tracklist={mix.tracklist}
             duration={secondsOf(mix.duration)}
         >
-            <div className="mb-12 grid gap-px border border-line bg-line lg:grid-cols-[1fr_22.5rem]">
+            <div className="mb-12 grid grid-cols-[minmax(0,1fr)] gap-px border border-line bg-line lg:grid-cols-[1fr_22.5rem]">
                 <header className="flex min-w-0 flex-col gap-3 bg-ink px-6 py-5">
                     <div className="flex flex-col gap-1.5">
                         <h1 className="text-3xl leading-tight">{mix.title}</h1>
