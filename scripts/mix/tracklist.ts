@@ -38,8 +38,11 @@ function nameOf(entry: string) {
     if (!title) return null
     const artist = field(entry, "artist")
     const remix = field(entry, "remix")
-    const version =
-        remix && remix.toLowerCase() !== plainRemix ? ` (${remix})` : ""
+    const shown =
+        remix &&
+        remix.toLowerCase() !== plainRemix &&
+        !title.toLowerCase().includes(`(${remix.toLowerCase()})`)
+    const version = shown ? ` (${remix})` : ""
     return `${artist ? `${artist} - ` : ""}${title}${version}`
 }
 
