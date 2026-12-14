@@ -19,4 +19,156 @@ links:
 draft: false
 ---
 
-copy coming soon
+MCSR Boxing was a charity boxing event held on Saturday the 5th of December 2026 at The Terrace at the American Express Stadium in Brighton, England. It was in front of a live crowd and streamed on Twitch, raising money for War Child as part of Jingle Jam 2026. Timbers Studios organised and produced it, Tubbo hosted, and Lunar Client was the sponsor. MCSR means Minecraft speedrunning, and the idea was twelve Minecraft creators and speedrunners in six bouts of part boxing, part speedrunning.
+
+I was a broadcast developer on it, same as at [TwitchCon San Diego](/work/twitch-con-san-diego). Timbers' in-house graphic designer designed all of the graphics, and my part was turning those designs into overlays that run live, along with the scoring behind them. Timbers has its own broadcast graphics system and that's what the show ran on. The production crew was on site in Brighton and I worked remotely from New Zealand.
+
+<Figure
+    src="/images/work/mcsr-boxing/stream.webp"
+    alt="Two boxers in the ring during a boxing round, with the round clock and both players' names across the top of the stream"
+    caption="boxing round 1 of the first bout"
+    width={1536}
+    height={864}
+/>
+
+## How a bout works
+
+It's a pretty strange thing to build for. Five 2 minute boxing rounds alternate with four speedrunning rounds, starting and ending with boxing, with 30 second changeovers in between where the players go between the ring and their PCs. Each bout is one game of MCSR Ranked, and the players pick the same game back up each speedrunning round.
+
+<Figure
+    src="/images/work/mcsr-boxing/speedrun-round.webp"
+    alt="A speedrunning round on stream: both players' Minecraft games side by side, the round clock, split trackers, chat, the casters, the donation total and the progress bar"
+    caption="a speedrunning round, with the progress bar along the bottom"
+    width={1920}
+    height={1080}
+/>
+
+You can win a bout by killing the Ender Dragon in a speedrunning round, causing a stoppage in the ring, or winning on points at the end, and the first two finish it early. For points, a boxing judge scores each boxing round out of 10 for each player (10, 9, 8 or 7), and each speedrun split a player reaches is worth 2 points. A split is a checkpoint in a Minecraft speedrun, like entering the nether or the bastion. The two totals get added together and the higher one wins.
+
+Two of the splits had an extra rule made for this event. The bastion split only counted once the player was holding 9 ender pearls, and the fortress split only counted once they were holding 5 blaze rods, so nobody could just run into the structure, grab the points and leave. Once a split counted it stayed counted.
+
+| Bout | Players                               |
+| ---- | ------------------------------------- |
+| 1    | Andronicus vs Endae                   |
+| 2    | MoleyG vs Altoid                      |
+| 3    | Tabi vs Shandrea                      |
+| 4    | Seawatt vs Salmonboy                  |
+| 5    | Aimsey vs Jojosolos (co-main event)   |
+| 6    | AverageHarry vs Derapchu (main event) |
+
+## The two weeks
+
+TwitchCon finished on the 15th of November and the brief for the boxing came three days later. The kickoff meeting with the designer was on the 23rd and the show was on the 5th of December, so it was about two weeks of building, which isn't very long. The plan was to reuse as much as we could from TwitchCon and the [Mid-Offs](/work/midoffs), another Minecraft speedrunning show, and build the boxing parts on top.
+
+I think this was the most well planned production we've done. After TwitchCon we took a lot from how the production company there ran things, like run of shows, and built our system on top of that and on what we ran into at TwitchCon. With one show to build for and not seven, there was also more time to spend on the graphics, and I think they're probably the best looking graphics we've ever done. I also built some extra controls in case I, or someone at the venue, ended up operating things on the night.
+
+## Scoring and the fight card
+
+Six one-off bouts isn't a tournament bracket, and our system didn't have a format for that, so I added one. A fight card graphic fills in as the night goes on, with the loser greyed out and the start time swapped for the points.
+
+<Figure
+    src="/images/work/mcsr-boxing/fight-card.webp"
+    alt="The fight card graphic with the scores filled in for the first five bouts"
+    caption="the fight card going into the main event"
+    width={1920}
+    height={1080}
+/>
+
+The operator picks the bout on the scoring page and types in the judge's score for each round. The speedrunning points come in on their own from the MCSR Ranked client as players hit splits, and there are buttons for the ways a bout can end, plus an undo. The pearl and rod rule only worked because that client's data includes what each player is holding, and if the live data dropped out the operator could award splits by hand.
+
+<Figure
+    src="/images/work/mcsr-boxing/splits.webp"
+    alt="A graphic over the ring during a changeover comparing both players' split times and speedrunning score"
+    caption="split times and the speedrunning score during a changeover"
+    width={1920}
+    height={1080}
+/>
+
+I also built a winner reveal, a sequence the producer steps through with a button: the Minecraft score, then the boxing score, then the total, one player at a time, with the winner coming up on the last step. It didn't end up going to air on the night though, the results just went up on the fight card.
+
+## The run of show
+
+The whole night was a list of 236 segments, and I built that run of show into our system so taking the next segment drives the graphics. The round clock and changeover clock are just countdowns on those segments, and a progress bar follows along too, with a boxing glove for the boxing rounds and an eye for the speedrunning ones. The MCSR Ranked client has its own clock, but it keeps running when a match is paused and the plan was to pause through the walkouts, so every time on screen ended up coming from our own timer and the client just tells us a split happened.
+
+A few days before the show I rebuilt the editor, with a locked live mode for running the show and an edit mode that works like a spreadsheet, where you can paste rows straight from Google Sheets, since that's where the producer keeps the run of show.
+
+## Name tags and the rest
+
+The lower thirds are name tags for anyone on camera, where the producer picks up to three people and shows or hides them from buttons, and there's a countdown upper third for the ring walks. They came from the TwitchCon project and I moved them into the shared part of the system. There's also a head to head graphic before each bout with each player's speedrunning stats, one comparing both players' split times, and one with each caster's pick for all six bouts. Viewers could make their own picks too, on a pickems website, and that gave us the numbers for the audience vote graphic.
+
+<div className="not-prose my-10 grid grid-cols-2 gap-4 [&>figure]:my-0">
+    <Figure
+        src="/images/work/mcsr-boxing/name-tags.webp"
+        alt="Three casters on camera, each with a name tag lower third"
+        caption="name tags"
+        width={1920}
+        height={1080}
+    />
+    <Figure
+        src="/images/work/mcsr-boxing/head-to-head.webp"
+        alt="The head to head graphic comparing two players' height, weight, personal best, average time and weeks of boxing"
+        caption="head to head"
+        width={1920}
+        height={1080}
+    />
+</div>
+
+<div className="not-prose my-10 grid grid-cols-2 gap-4 [&>figure]:my-0">
+    <Figure
+        src="/images/work/mcsr-boxing/talent-predictions.webp"
+        alt="The talent predictions graphic next to the casters, showing each caster's pick for all six bouts and their score"
+        caption="the casters' picks"
+        width={1920}
+        height={1080}
+    />
+    <Figure
+        src="/images/work/mcsr-boxing/audience-predictions.webp"
+        alt="The audience predictions lower third over the ring, showing the vote split between two players"
+        caption="the audience vote"
+        width={1920}
+        height={1080}
+    />
+</div>
+
+For donations I connected Tiltify so the total on screen updates live, and there was a £3,000 donation match lined up too, so I built a small widget showing how much was left to be matched.
+
+<div className="not-prose my-10 grid grid-cols-2 gap-4 [&>figure]:my-0">
+    <Figure
+        src="/images/work/mcsr-boxing/donation-match.webp"
+        alt="A lower third over the ring showing how much of the donation match is left"
+        caption="the donation match"
+        width={1920}
+        height={1080}
+    />
+    <Figure
+        src="/images/work/mcsr-boxing/final-total.webp"
+        alt="A full screen graphic showing the total raised at the end of the show"
+        caption="the total at the end of the night"
+        width={1920}
+        height={1080}
+    />
+</div>
+
+## Show day
+
+New Zealand is 13 hours ahead of the UK, so the show going on air at 6pm on Saturday in Brighton meant 7am on a Sunday for me, and I was up around 5 making sure everything was in place and ready to go. It was kind of nerve-wracking, and my watch said my heart rate was going mental, but I was confident.
+
+Same as at TwitchCon, I found out something very last minute during the show that we had to change. I thought the speedrunning was a different game each round and I'd built it that way, but it was actually all one game. Looking back now, it's obviously one game, since they can't speedrun it in 5 minutes. I mean, maybe, but that would be pretty crazy.
+
+So I pushed a fix. It's the same system we used at TwitchCon, which can deploy without bringing the overlays down, and they all reconnected fine. A few overlays had to change on the fly. It was a great deal of stress, but once it was fixed it was fine. On show day I also switched our speedrunning stats from all-time to the current season, because that's what the MCSR Ranked website shows and the mismatch was confusing people.
+
+## Running the graphics
+
+The director, who is also the producer, had a lot to run at once, so he got me to run the graphics between bouts. I did that from New Zealand off the Twitch stream, which was about 3 seconds behind, and that was crazy. When a bout was actually on, in the rounds themselves, the director took over and did the scenes and the lower thirds.
+
+I showed the predictions and all the smaller overlays, and I was there to make sure the run of show was correct and to make any changes to it. One of those was changing the changeover from speedrunning back to boxing from 30 seconds to a minute, because it was taking way too long and the timer kept running out. The extra controls I'd built came in very handy.
+
+I really liked the timing of the overlays. Every time there was a lull there was something for people to look at, and I think it felt really professional. I also enjoyed watching it live myself, which was cool.
+
+## How it ended
+
+The last bout ended in the first round of boxing, which was really sad because everyone was sort of expecting a finale and it didn't really come, although it did mean we finished a bit early, which was nice. The campaign has raised over £40,000 for War Child, which is insane.
+
+Compared with TwitchCon it was a lot easier, to be honest. I was more comfortable and knew the system a lot better, it was simpler with less riding on us, and everything sort of worked. The software is in a really good state right now and I don't think there's anything we need to change about it. What I'm taking from it is making sure I have the requirements right, and we still need to figure out comms for when I'm not in the building.
+
+The whole show is up on Twitch if you want to watch it.
