@@ -117,6 +117,17 @@ export default async function AboutPage() {
                             leave a note in the guestbook
                         </p>
                     </Link>
+                    <Link
+                        href="/meet"
+                        className="group bg-ink p-5 transition-colors hover:bg-surface-1 sm:col-span-2 lg:col-span-3"
+                    >
+                        <p className="font-mono text-text group-hover:text-ember">
+                            find a time
+                        </p>
+                        <p className="mt-1 truncate label text-text-faint">
+                            see when I&apos;m usually free, in your time
+                        </p>
+                    </Link>
                 </PanelGrid>
             </Section>
         </PageTransition>

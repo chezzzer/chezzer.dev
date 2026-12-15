@@ -22,3 +22,11 @@ model GuestbookEntry {
     @@index([createdAt])
     @@index([ipHash, createdAt])
 }
+
+model BlockedTime {
+    startsAt  String   @db.VarChar(16)
+    endsAt    String   @db.VarChar(16)
+    createdAt DateTime @default(now())
+
+    @@id([startsAt, endsAt])
+}
