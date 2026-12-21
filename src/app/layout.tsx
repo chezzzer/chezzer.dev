@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next"
 import { Caveat, Geist, Geist_Mono } from "next/font/google"
 import localFont from "next/font/local"
+import { Analytics } from "@vercel/analytics/next"
 import Footer from "~/components/layout/footer"
 import Grain from "~/components/layout/grain"
 import MobileTabs from "~/components/layout/mobile-tabs"
@@ -109,6 +110,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                         />
                     </LanyardProvider>
                 </TRPCReactProvider>
+                <Analytics />
             </body>
         </html>
     )
